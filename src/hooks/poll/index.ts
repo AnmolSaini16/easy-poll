@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { createClient } from "@/lib/supabase/client";
 import { isPollActive } from "@/lib/utils";
+import { IPollWithRelations } from "@/types";
 
 export const useGetPoll = (poll_id: string) => {
   const supabase = createClient();
@@ -17,10 +18,12 @@ export const useGetPoll = (poll_id: string) => {
         .order("id", { referencedTable: "poll_option", ascending: true })
         .single();
 
+      const typedPollData = pollData as IPollWithRelations | null;
+
       return {
-        pollOptions: pollData?.poll_option,
-        user_poll_log: pollData?.poll_log[0],
-        isPollActive: isPollActive(pollData?.end_date ?? ""),
+        pollOptions: typedPollData?.poll_option,
+        user_poll_log: typedPollData?.poll_log[0],
+        isPollActive: isPollActive(typedPollData?.end_date ?? ""),
       };
     },
     staleTime: Infinity,

@@ -14,6 +14,7 @@ import { Button } from "../ui/button";
 import { Alert, AlertTitle } from "../ui/alert";
 import PollLoading from "./PollLoading";
 import { Card, CardContent } from "../ui/card";
+import { IPollOption } from "@/types";
 
 type Props = {
   pollId: string;
@@ -28,7 +29,10 @@ const Poll = ({ pollId }: Props) => {
 
   const totalVotes = useMemo(
     () =>
-      pollData?.pollOptions?.reduce((acc, curr) => acc + curr?.count, 0) || 0,
+      pollData?.pollOptions?.reduce(
+        (acc: number, curr: IPollOption) => acc + curr?.count,
+        0
+      ) || 0,
     [pollData?.pollOptions]
   );
 
@@ -89,7 +93,7 @@ const Poll = ({ pollId }: Props) => {
     <>
       <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-10">
         <div className="space-y-4">
-          {pollOptions?.map((option) => {
+          {pollOptions?.map((option: IPollOption) => {
             const percentage =
               totalVotes !== 0
                 ? Math.round((option?.count / totalVotes) * 100)

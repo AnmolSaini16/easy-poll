@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 import PollRootWrapper from "@/components/poll/PollRootWrapper";
+import { IPoll } from "@/types";
 
 export async function generateMetadata({
   params,
@@ -22,7 +23,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: poll.title,
+    title: (poll as IPoll).title,
   };
 }
 

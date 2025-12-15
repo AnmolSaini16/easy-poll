@@ -32,12 +32,18 @@ export const createPoll = async (payload: {
 }): Promise<void> => {
   const supabase = createClient();
 
-  const { data: pollId, error } = await supabase.rpc("create_poll", {
+  const createPollArgs = {
     title: payload.title,
     end_date: new Date(payload.end_date).toISOString(),
     options: payload.poll_options,
     description: payload.description ?? "",
-  });
+  };
+
+  const { data: pollId, error } = await supabase.rpc(
+    "create_poll",
+    // @ts-expect-error - Supabase RPC types are not properly inferred
+    createPollArgs
+  );
 
   if (error) {
     console.error(error);
@@ -53,10 +59,13 @@ export const updatePoll = async (payload: {
 }) => {
   const supabase = createClient();
 
-  return supabase.rpc("update_poll", {
+  const updatePollArgs = {
     update_id: payload.update_id,
     option_name: payload.option_name,
-  });
+  };
+
+  // @ts-expect-error - Supabase RPC types are not properly inferred
+  return supabase.rpc("update_poll", updatePollArgs);
 };
 
 export const deletePoll = async (pollId: string) => {
@@ -75,12 +84,17 @@ export const updatePollDetails = async (
 ) => {
   const supabase = createClient();
 
-  return supabase
-    .from("poll")
-    .update({
-      title: payload.title,
-      end_date: new Date(payload.end_date).toISOString(),
-      description: payload.description ?? "",
-    })
-    .eq("id", pollId);
+  const updateData = {
+    title: payload.title,
+    end_date: new Date(payload.end_date).toISOString(),
+    description: payload.description ?? "",
+  };
+
+  return (
+    supabase
+      .from("poll")
+      // @ts-expect-error - Supabase update types are not properly inferred
+      .update(updateData)
+      .eq("id", pollId)
+  );
 };
